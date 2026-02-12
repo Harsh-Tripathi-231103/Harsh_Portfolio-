@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 48 30% 98%;
+  --foreground: 230 20% 14%;
+  --muted: 230 14% 92%;
+  --border: 230 16% 86%;
+  --card: 0 0% 100%;
+}
+
+.dark {
+  --background: 231 20% 8%;
+  --foreground: 210 20% 96%;
+  --muted: 230 14% 18%;
+  --border: 230 15% 24%;
+  --card: 228 20% 11%;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.24) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+.hero-grid {
+  background-image: linear-gradient(to right, rgba(96, 72, 156, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 72, 156, 0.12) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
